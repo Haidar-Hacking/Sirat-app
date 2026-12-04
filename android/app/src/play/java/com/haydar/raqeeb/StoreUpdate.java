@@ -36,7 +36,7 @@ final class StoreUpdate {
                             }
                             mgr.startUpdateFlowForResult(info, a, AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build(), REQ);
                         }
-                    } catch (RuntimeException e) { }
+                    } catch (android.content.IntentSender.SendIntentException | RuntimeException e) { }
                 }
             });
         } catch (RuntimeException e) { }
