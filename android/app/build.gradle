@@ -3,8 +3,8 @@ plugins {
 }
 
 // رقم الإصدار: ارفعه قبل كل تحديث، ويجب أن يطابق APP_VERSION في assets/www/index.html
-def appVersionName = "3.6.9"
-def appVersionCode = 369
+def appVersionName = "3.7.0"
+def appVersionCode = 370
 
 // التوقيع: يُقرأ من متغيرات البيئة (أسرار GitHub). إذا لم توجد يُبنى ملف غير موقّع.
 def ksFile = System.getenv("KEYSTORE_FILE")
@@ -71,4 +71,9 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+
+dependencies {
+    // تحديث داخل التطبيق من متجر Google Play (نسخة بلاي فقط)
+    playImplementation 'com.google.android.play:app-update:2.1.0'
 }

@@ -203,6 +203,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         sendStatus();
+        StoreUpdate.check(this);
     }
 
     private void start() {
