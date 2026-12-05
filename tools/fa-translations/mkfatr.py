@@ -4,7 +4,7 @@ for f in sorted(glob.glob('/tmp/claude-0/work/tr/*.json')):
     data[os.path.basename(f)[:-5]]=[x.replace('⟦','').replace('⟧','') if x else x for x in json.load(open(f))]
 blk=r'''/*FATR-START*/
 (function(){
-var LX='';try{LX=localStorage.getItem('sirat:lang')||'';}catch(e){}
+var LX='';try{LX=SIRAT_FA?(localStorage.getItem('sirat:lang')||''):'ar';}catch(e){}
 if(LX!=='fa')return;
 var FATR=__DATA__,FIRST=__FIRST__,ALIAS={month_12_06:['dua_arafa','دعای عرفه'],month_9_05:['dua_abuhamza','دعای ابوحمزه ثمالی'],month_9_03:['dua_iftitah','دعای افتتاح'],month_9_04:['dua_baha','دعای بهاء (سحر)']};
 var css='@keyframes faIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}'
@@ -23,26 +23,33 @@ var css='@keyframes faIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;
 +'.fan-sw i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}'
 +'.fan-sw[aria-checked="true"] i{background:var(--gold)}'
 +'.fan-sw[aria-checked="true"] i::after{transform:translateX(-18px)}'
++'body:not(.nu-faar) .libtext .fa-ar{display:none}'
++'body:not(.nu-faar) .libtext p.fatr{font-size:.74em;line-height:2.15;color:var(--fg);background:none;border:0;padding:0;margin:0 0 1.05em;border-radius:0}'
++'body:not(.nu-faar) .libtext p.fatr::before{display:none}'
 +'@media (prefers-reduced-motion:reduce){.libtext p.fatr{opacity:1;transform:none;transition:none}.libtext .fanote{animation:none}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-var OFF=false;try{OFF=localStorage.getItem('sirat:faoff')==='1';}catch(e){}
-if(OFF)document.body.classList.add('nu-faoff');
+var AR=false;try{AR=localStorage.getItem('sirat:faar')==='1';}catch(e){}
+if(AR)document.body.classList.add('nu-faar');
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{rootMargin:'0px 0px -8% 0px'}):null;
 function scan(){document.querySelectorAll('p.fatr:not([data-ob])').forEach(function(n){n.setAttribute('data-ob','1');if(io)io.observe(n);else n.classList.add('in');});}
 new MutationObserver(function(){scan();}).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-fatrsw]');if(!t)return;
-  OFF=!OFF;try{localStorage.setItem('sirat:faoff',OFF?'1':'0');}catch(x){}
-  document.body.classList.toggle('nu-faoff',OFF);
-  document.querySelectorAll('[data-fatrsw]').forEach(function(b){b.setAttribute('aria-checked',OFF?'false':'true');});
-  if(!OFF)document.querySelectorAll('p.fatr').forEach(function(n){n.classList.add('in');});
+  AR=!AR;try{localStorage.setItem('sirat:faar',AR?'1':'0');}catch(x){}
+  document.body.classList.toggle('nu-faar',AR);
+  document.querySelectorAll('[data-fatrsw]').forEach(function(b){b.setAttribute('aria-checked',AR?'true':'false');});
+  document.querySelectorAll('p.fatr').forEach(function(n){n.classList.add('in');});
 });
 var cur=null;
 var _lr=libReader;libReader=function(o){cur=o&&o.id;return _lr.apply(this,arguments);};
 var _ls=libSeg;
 libSeg=function(s,i){
-  var h=_ls(s),t=cur&&FATR[cur]&&FATR[cur][i];
-  if(!t){if(i===0&&cur&&ALIAS[cur]&&!FATR[cur])return '<div class="fanote" data-nofa="1"><span class="fan-i">ف</span><span class="fan-t">ترجمهٔ فارسی کامل این دعا در صفحهٔ «'+ALIAS[cur][1]+'» است.</span><button type="button" class="fan-go" data-libgo="'+ALIAS[cur][0]+'">مشاهده</button></div>'+h;return h;}
-  return (i===(FIRST[cur]||0)?'<div class="fanote" data-nofa="1"><span class="fan-i">ف</span><span class="fan-t">ترجمهٔ فارسی ساده و تقریبی است؛ برای دقت به مفاتیح‌الجنان مراجعه کنید.</span><button type="button" class="fan-sw" data-fatrsw="1" role="switch" aria-checked="'+(OFF?'false':'true')+'" aria-label="نمایش ترجمه"><span>ترجمه</span><i></i></button></div>':'')+h+'<p class="fatr" data-nofa="1">'+esc(t)+'</p>';
+  var h=_ls(s),tr=cur&&FATR[cur],t=tr&&tr[i];
+  if(!t){
+    if(i===0&&cur&&ALIAS[cur]&&!tr)return '<div class="fanote" data-nofa="1"><span class="fan-i">ف</span><span class="fan-t">ترجمهٔ فارسی کامل این دعا در صفحهٔ «'+ALIAS[cur][1]+'» است.</span><button type="button" class="fan-go" data-libgo="'+ALIAS[cur][0]+'">مشاهده</button></div>'+h;
+    if(i===0&&!tr)return '<div class="fanote" data-nofa="1"><span class="fan-i">ف</span><span class="fan-t">ترجمهٔ فارسی این متن هنوز آماده نیست؛ متن عربی نمایش داده می‌شود.</span></div>'+h;
+    return h;
+  }
+  return (i===(FIRST[cur]||0)?'<div class="fanote" data-nofa="1"><span class="fan-i">ف</span><span class="fan-t">متن به فارسی است. برای دیدن متن عربی در کنار ترجمه، این گزینه را روشن کنید.</span><button type="button" class="fan-sw" data-fatrsw="1" role="switch" aria-checked="'+(AR?'true':'false')+'" aria-label="نمایش متن عربی"><span>متن عربی</span><i></i></button></div>':'')+'<div class="fa-ar">'+h+'</div><p class="fatr" data-nofa="1">'+esc(t)+'</p>';
 };
 })();
 /*FATR-END*/
