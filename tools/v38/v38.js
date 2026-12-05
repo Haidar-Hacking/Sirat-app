@@ -41,16 +41,60 @@ renderMore=function(){
 
 /* ٤) الرئيسية: بلا عدّاد إنجاز ميت، وبلا أزرار تكرر الشريط السفلي */
 var V_QUICK=[['qibla','القبلة',HICON.qibla],['tasbih','المسبحة',HICON.tasbih],['cal','التقويم','<rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M9 4v3M15 4v3"/>'],['taqibat','التعقيبات','<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6.5" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="8.5" cy="15.5" r="2"/><circle cx="15.5" cy="15.5" r="2"/>']];
+function vIcon(lbl){
+  var I=typeof LIB_IC==='object'?LIB_IC:{};
+  if(/زيارة/.test(lbl))return I.ziyarat||HICON.dua;
+  if(/صلاة|نماز/.test(lbl))return RUG_IC.replace(/^<svg[^>]*>|<\/svg>$/g,'');
+  if(/أعمال|الليلة|ليلة/.test(lbl))return I.amaal||HICON.dua;
+  return I.dua||HICON.dua;
+}
+function vPrayHero(d,hp){
+  var c=CITIES[cityIdx],dt=iraqDate(Date.now()),t=prayerTimes(dt[0],dt[1],dt[2],c[1],c[2],TZ()),np=nextPrayer();
+  var S=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['maghrib','المغرب'],['midnight','منتصف الليل']];
+  var o='<section class="v-top">'
+    +'<svg class="v-wm" aria-hidden="true"><use href="#rqlogo"></use></svg>'
+    +'<div class="vt-row"><span class="vt-greet">'+greet()+'</span><button type="button" class="vt-city" data-gotab="times"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>'+esc(String(c[0]).replace(/^📍\s*/,''))+'</button></div>'
+    +'<b class="vt-wd">'+WD[d.getDay()]+'</b>'
+    +'<span class="vt-date">'+(hp.day?ar(hp.day)+' '+HM[hp.month-1]+' '+ar(hp.year)+' هـ':'')+'<i></i>'+gDate(d)+' م</span>';
+  var today=occOf(d);
+  if(today.length)o+='<div class="vt-occ"><span>مناسبة اليوم</span>'+today.map(function(x){return '<b>'+esc(x[0])+'</b>';}).join('')+'</div>';
+  if(np){
+    var left=np.ms-Date.now(),prevH=null;
+    for(var i=S.length-1;i>=0;i--){var hh=t[S[i][0]];if(isFinite(hh)&&hh<np.h-left/3600000+1e-6){prevH=hh;break;}}
+    var nowH=np.h-left/3600000,span=prevH==null?6:(np.h-prevH),pct=Math.max(3,Math.min(100,Math.round((1-(np.h-nowH)/(span||1))*100)));
+    o+='<div class="vt-next"><div><span class="vt-k">'+(np.key==='sunrise'?'الشروق القادم':'الصلاة القادمة')+'</span><b class="vt-n">'+np.name+'</b><span class="vt-t">'+t12(np.h)+'</span></div>'
+      +'<div class="vt-left"><span>بعد</span><b id="vtcd">'+leftTxt(left)+'</b></div></div>'
+      +'<div class="vt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'" aria-label="الوقت حتى الصلاة القادمة"><i style="--w:'+pct+'%"></i></div>';
+  }
+  o+='<div class="vt-strip">'+S.map(function(s){var h=t[s[0]];var on=np&&np.key===s[0]&&iraqDate(np.ms).join('-')===dt.join('-');return '<div class="vt-p'+(on?' on':'')+'"><span>'+s[1]+'</span><b>'+(isFinite(h)?t12(h).replace(/ [صم]$/,''):'—')+'</b></div>';}).join('')+'</div>'
+    +'<button type="button" class="vt-all" data-gotab="times">كل الأوقات والإمساكية</button>';
+  return o+'</section>';
+}
 function vHome(){
   var d=parseKey(state.today),hp=hparts(d);
-  var hero='<section class="v-hero"><span class="vh-greet">'+greet()+'</span><b class="vh-wd">'+WD[d.getDay()]+'</b>'
-    +(hp.day?'<span class="vh-h">'+ar(hp.day)+' '+HM[hp.month-1]+' '+ar(hp.year)+' هـ</span>':'')
-    +'<span class="vh-g">'+gDate(d)+' م</span></section>';
-  var q='<nav class="v-quick" aria-label="اختصارات">'+V_QUICK.map(function(t,i){return '<button type="button" class="v-q" data-gotab="'+t[0]+'" style="--i:'+i+'"><span class="htic">'+toolIc(t[2])+'</span>'+t[1]+'</button>';}).join('')+'</nav>';
-  var pick=function(s){var e=view.querySelector(s);return e?e.outerHTML:'';};
-  var parts=[hero,pick('.hnext'),q,pick('.hlibc'),pick('.hdt'),pick('.hocc')];
-  view.innerHTML=parts.join('');
+  var rows=[].slice.call(view.querySelectorAll('.hlibc .hlib')).map(function(b){
+    var i=b.querySelector('i'),t=b.querySelector('b');var lbl=i?i.textContent:'';
+    return '<button type="button" class="v-key" data-libgo="'+b.getAttribute('data-libgo')+'"><span class="v-kic"><svg viewBox="0 0 24 24" aria-hidden="true">'+vIcon(lbl+' '+(t?t.textContent:''))+'</svg></span><span class="v-ktx"><i>'+esc(lbl)+'</i><b>'+esc(t?t.textContent:'')+'</b></span><svg class="v-kch" width="18" height="18" aria-hidden="true"><use href="#cl"></use></svg></button>';
+  });
+  var o=vPrayHero(d,hp);
+  o+='<nav class="v-quick" aria-label="اختصارات">'+V_QUICK.map(function(t,i){return '<button type="button" class="v-q" data-gotab="'+t[0]+'" style="--i:'+i+'"><span class="htic">'+toolIc(t[2])+'</span>'+t[1]+'</button>';}).join('')+'</nav>';
+  var bm=(typeof MUS!=='undefined'&&MUS.bm)?MUS.bm:null;
+  if(bm&&typeof qload==='function'&&qload()&&QD.m[bm.s-1])o+='<button type="button" class="v-cont" data-gotab="mus"><span class="v-kic"><svg viewBox="0 0 24 24" aria-hidden="true">'+HICON.mus+'</svg></span><span class="v-ktx"><i>تابع القراءة</i><b>سورة '+QD.m[bm.s-1][0]+'، آية '+ar(bm.a)+'</b></span><svg class="v-kch" width="18" height="18" aria-hidden="true"><use href="#cl"></use></svg></button>';
+  if(rows.length)o+='<section class="v-sec"><h3>مفاتيح اليوم</h3><div class="v-keys">'+rows.join('')+'</div></section>';
+  var nx=occNext(d,400);
+  if(nx)o+='<section class="v-occ"><div class="vo-n"><b>'+ar(nx.i)+'</b><span>'+(nx.i===1?'يوم':(nx.i===2?'يومين':(nx.i<=10?'أيام':'يوماً')))+'</span></div><div class="vo-tx"><span>المناسبة القادمة</span>'+nx.o.map(function(x){return '<b>'+esc(x[0])+'</b>';}).join('')+'<i>'+hStr(nx.d)+'</i></div></section>';
+  try{var hd=hdPick();o+='<section class="v-hd" role="button" tabindex="0" data-hdopen="1"><span class="vh-q" aria-hidden="true">❝</span><h3>حديث اليوم</h3><p>«'+esc(hd.t)+'»</p><span class="vh-s">'+esc(hd.s)+' · '+esc(hdSrc(hd))+'</span></section>';}catch(e){}
+  view.innerHTML=o;
+  var bar=view.querySelector('.vt-bar i');if(bar)requestAnimationFrame(function(){requestAnimationFrame(function(){bar.classList.add('go');});});
 }
+setInterval(function(){
+  var el=document.getElementById('vtcd');if(!el||state.tab!=='home')return;
+  var np=nextPrayer();if(!np)return;
+  var n=view.querySelector('.vt-n');
+  if(n&&n.getAttribute('data-k')==null)n.setAttribute('data-k',np.key);
+  if(n&&n.getAttribute('data-k')!==np.key){render();return;}
+  el.textContent=leftTxt(np.ms-Date.now());
+},20000);
 
 /* ٥) التقويم: حذف إحصاءات الإنجاز القديمة اللي صارت دائماً صفر */
 function vCal(){
