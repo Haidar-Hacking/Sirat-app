@@ -164,6 +164,12 @@ if(typeof moveInd==='function'){
     LIB_CATS.splice(k>=0?k+1:LIB_CATS.length,0,['baqiyat','الباقيات الصالحات']);
   }
   LIB_CN.baqiyat='الباقيات الصالحات';
+  if(!LIB_CATS.some(function(c){return c[0]==='sahifa';})){
+    var k2=-1;LIB_CATS.forEach(function(c,i){if(c[0]==='alldua')k2=i;});
+    LIB_CATS.splice(k2>=0?k2+1:LIB_CATS.length,0,['sahifa','الصحيفة السجادية']);
+  }
+  LIB_CN.sahifa='الصحيفة السجادية';
+  if(typeof LIB_IC==='object')LIB_IC.sahifa='<path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5V19"/>';
   if(typeof LIB_IC==='object')LIB_IC.baqiyat='<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>';
   var _vList=libListHTML;
   libListHTML=function(cat){
