@@ -338,3 +338,6 @@ html.v38 body.is-home .band .rqlogo{width:76px!important;height:76px!important;b
 html.v38 body.is-home .band .brand{font-size:26px!important}
 @keyframes vLogoIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){html.v38 body.is-home .band .rqlogo{animation:none}}
+
+/* اسم التطبيق بالخط الكوفي */
+html .brand,html .splash b,html .gdname,html .nu-t{font-family:'Reem Kufi','Noto Kufi Arabic',sans-serif!important}

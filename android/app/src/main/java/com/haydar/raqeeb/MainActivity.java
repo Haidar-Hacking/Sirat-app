@@ -133,7 +133,11 @@ public class MainActivity extends Activity {
         name.setText("\u0635\u0631\u0627\u0637 \u0627\u0644\u0645\u0624\u0645\u0646\u064a\u0646");
         name.setTextColor(0xFFF4E5B8);
         name.setTextSize(28);
-        name.setTypeface(Typeface.DEFAULT_BOLD);
+        Typeface tf = Typeface.DEFAULT_BOLD;
+        if (android.os.Build.VERSION.SDK_INT >= 26) {
+            try { tf = Typeface.create(getResources().getFont(R.font.reem_kufi), Typeface.BOLD); } catch (Exception ignored) { }
+        }
+        name.setTypeface(tf);
         name.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
         lp.topMargin = (int) (18 * d);
