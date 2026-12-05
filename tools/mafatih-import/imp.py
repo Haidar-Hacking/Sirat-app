@@ -29,7 +29,7 @@ def clean_text(t):
     paras=[re.sub(r'\s{2,}',' ',p) for p in paras if p.strip()]
     out=[]
     for p in paras:
-        if out and not re.search(r'[.:؟!»\)\]؛]$',out[-1]) and len(out[-1])>80:
+        if out and not re.search(r'[.:؟!»\)\]؛]$',out[-1]) and len(out[-1])>35:
             out[-1]+=' '+p
         else: out.append(p)
     res=[]
