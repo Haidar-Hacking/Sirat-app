@@ -341,3 +341,13 @@ html.v38 body.is-home .band .brand{font-size:26px!important}
 
 /* اسم التطبيق بالخط الكوفي */
 html .brand,html .splash b,html .gdname,html .nu-t{font-family:'Reem Kufi','Noto Kufi Arabic',sans-serif!important}
+
+/* لوحة الجهاز المخفية */
+#vfa{position:fixed;inset:0;z-index:9999;background:rgba(5,15,28,.6);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+#vfa .vfa-b{background:var(--bg-card,#fff);color:var(--ink,#13263a);border-radius:22px;padding:22px 20px;width:min(340px,100%);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px}
+#vfa h3{margin:0;font-size:19px}#vfa p{margin:0;font-size:15px}#vfa small{opacity:.7;font-size:12.5px}
+#vfa input{font:inherit;font-size:22px;text-align:center;letter-spacing:6px;padding:10px;border-radius:14px;border:1.5px solid rgba(0,0,0,.15);background:transparent;color:inherit;direction:ltr}
+#vfa .vfa-e{color:#C0392B;font-weight:700}
+#vfa .qb{width:100%;justify-content:center}
+#vfa .vfa-x{background:transparent!important;color:inherit!important;box-shadow:none!important;border:1px solid rgba(127,127,127,.35)!important}
+html.v38 svg.rqlogo{cursor:pointer;-webkit-tap-highlight-color:transparent}

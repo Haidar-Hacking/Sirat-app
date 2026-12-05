@@ -203,3 +203,43 @@ if(typeof setPal==='function'){
 }
 })();
 /*V38-END*/
+
+/* ===== 11. لوحة مخفية: ١٠ ضغطات على الشعار + رمز ← إخفاء/إظهار الفارسية على هذا الجهاز ===== */
+(function(){
+  var n=0,last=0;
+  function lsG(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function lsS(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}}
+  function close(){var m=document.getElementById('vfa');if(m)m.remove();}
+  function panel(){
+    var m=document.getElementById('vfa');if(!m)return;
+    var off=lsG('sirat:fa-off')==='1';
+    m.querySelector('.vfa-b').innerHTML='<h3>إعدادات هذا الجهاز</h3>'
+      +'<p>اللغة الفارسية الآن: <b>'+(off?'مخفية':'ظاهرة')+'</b></p>'
+      +'<button type="button" class="qb vfa-go">'+(off?'إظهار اللغة الفارسية':'إخفاء اللغة الفارسية')+'</button>'
+      +'<button type="button" class="qb vfa-x">إغلاق</button>'
+      +'<small>يطبَّق على هذا الجهاز فقط</small>';
+    m.querySelector('.vfa-go').onclick=function(){
+      if(off){lsS('sirat:fa-off',null);}else{lsS('sirat:fa-off','1');if(lsG('sirat:lang')==='fa')lsS('sirat:lang','ar');}
+      location.reload();
+    };
+    m.querySelector('.vfa-x').onclick=close;
+  }
+  function open(){
+    if(document.getElementById('vfa'))return;
+    var m=document.createElement('div');m.id='vfa';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('data-nofa','1');
+    m.innerHTML='<div class="vfa-b"><h3>أدخل الرمز</h3><input type="password" inputmode="numeric" autocomplete="off" aria-label="الرمز"><p class="vfa-e" hidden>الرمز غير صحيح</p>'
+      +'<button type="button" class="qb vfa-ok">دخول</button><button type="button" class="qb vfa-x">إلغاء</button></div>';
+    document.body.appendChild(m);
+    var i=m.querySelector('input');setTimeout(function(){i.focus();},50);
+    function chk(){if(i.value===SIRAT_FA_CODE)panel();else{m.querySelector('.vfa-e').hidden=false;i.value='';i.focus();}}
+    m.querySelector('.vfa-ok').onclick=chk;
+    i.onkeydown=function(e){if(e.key==='Enter')chk();};
+    m.querySelector('.vfa-x').onclick=close;
+    m.addEventListener('click',function(e){if(e.target===m)close();});
+  }
+  document.addEventListener('click',function(e){
+    if(!e.target.closest||!e.target.closest('svg.rqlogo'))return;
+    var t=Date.now();n=(t-last<1500)?n+1:1;last=t;
+    if(n>=10){n=0;open();}
+  });
+})();
