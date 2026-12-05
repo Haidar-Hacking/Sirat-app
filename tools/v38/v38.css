@@ -331,3 +331,10 @@ html.v38 details.vgrp>summary.sec::after{content:""!important;display:block!impo
 html.v38 details.vgrp[open]>summary.sec::after{transform:rotate(-135deg);margin-top:6px!important}
 html.v38 details.vgrp>.librows{padding:0 16px 16px}
 .libcount{margin:2px 4px;color:var(--muted);font-size:13px;font-weight:700}
+/* الشعار ظاهر بوضوح في رأس الرئيسية */
+html.v38 body.is-home .band{padding:14px 0 18px!important}
+html.v38 body.is-home .band .in{flex-direction:column!important;gap:8px!important;min-height:0;padding-top:4px!important}
+html.v38 body.is-home .band .rqlogo{width:76px!important;height:76px!important;border-radius:20px;box-shadow:0 0 0 2px color-mix(in srgb,var(--x-acc) 75%,#fff),0 0 0 6px color-mix(in srgb,var(--x-acc) 18%,transparent),0 12px 28px -8px rgba(0,0,0,.6);animation:vLogoIn .6s cubic-bezier(.2,.8,.2,1) both}
+html.v38 body.is-home .band .brand{font-size:26px!important}
+@keyframes vLogoIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){html.v38 body.is-home .band .rqlogo{animation:none}}
