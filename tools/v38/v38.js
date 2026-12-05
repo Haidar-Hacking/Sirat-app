@@ -40,7 +40,7 @@ renderMore=function(){
 })();
 
 /* ٤) الرئيسية: بلا عدّاد إنجاز ميت، وبلا أزرار تكرر الشريط السفلي */
-var V_QUICK=[['qibla','القبلة',HICON.qibla],['tasbih','المسبحة',HICON.tasbih],['cal','التقويم','<rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M9 4v3M15 4v3"/>'],['taqibat','التعقيبات','<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6.5" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="8.5" cy="15.5" r="2"/><circle cx="15.5" cy="15.5" r="2"/>']];
+var V_QUICK=[['qibla','القبلة',HICON.qibla],['tasbih','المسبحة',HICON.tasbih],['cal','التقويم','<rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M9 4v3M15 4v3"/>'],['taqibat','التعقيبات','<path d="M6.5 4h11a1 1 0 0 1 1 1v15h-12a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/>']];
 function vIcon(lbl){
   var I=typeof LIB_IC==='object'?LIB_IC:{};
   if(/زيارة/.test(lbl))return I.ziyarat||HICON.dua;
