@@ -30,6 +30,8 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.LinearLayout;
 import android.widget.FrameLayout;
+import android.content.ComponentName;
+import android.content.pm.PackageManager;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.view.Gravity;
@@ -82,16 +84,49 @@ public class MainActivity extends Activity {
         }, 7000);
     }
 
+    private static final int[] PAL_IDS = {0, 1, 3, 4, 6};
+    private static final int[] PAL_TOP = {0xFF21598F,0xFF3761D2,0xFF8840C8,0xFF2DA2F8,0xFFCF9800};
+    private static final int[] PAL_BOT = {0xFF0D2A48,0xFF13234E,0xFF32174A,0xFF063D65,0xFF4C3800};
+
+    private int palPos() {
+        int p = this.prefs != null ? this.prefs.getInt("pal", 0) : 0;
+        for (int i = 0; i < PAL_IDS.length; i++) if (PAL_IDS[i] == p) return i;
+        return 0;
+    }
+
+    /* لون أيقونة التطبيق يتبع لون التطبيق المختار */
+    private void setIcon(int p) {
+        boolean ok = false;
+        for (int k : PAL_IDS) if (k == p) ok = true;
+        if (!ok) p = 0;
+        this.prefs.edit().putInt("pal", p).apply();
+        PackageManager pm = getPackageManager();
+        for (int k : PAL_IDS) {
+            ComponentName cn = new ComponentName(getPackageName(), "com.haydar.raqeeb.Icon" + k);
+            int cur = pm.getComponentEnabledSetting(cn);
+            boolean on = cur == PackageManager.COMPONENT_ENABLED_STATE_ENABLED || (cur == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && k == 0);
+            boolean want = k == p;
+            if (on != want) {
+                try {
+                    pm.setComponentEnabledSetting(cn, want ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED : PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+                } catch (Exception e) {
+                }
+            }
+        }
+    }
+
     private View buildSplash() {
         float d = getResources().getDisplayMetrics().density;
         LinearLayout s = new LinearLayout(this);
         s.setOrientation(LinearLayout.VERTICAL);
         s.setGravity(Gravity.CENTER);
-        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFF1E4F80, 0xFF173F68, 0xFF0E2742});
+        int pi = palPos();
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{PAL_TOP[pi], PAL_BOT[pi]});
         s.setBackground(g);
         s.setClickable(true);
         ImageView logo = new ImageView(this);
-        logo.setImageResource(R.drawable.splash_logo);
+        int lid = getResources().getIdentifier("splash_logo_p" + PAL_IDS[pi], "drawable", getPackageName());
+        logo.setImageResource(lid != 0 ? lid : R.drawable.splash_logo);
         logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
         s.addView(logo, new LinearLayout.LayoutParams((int) (120 * d), (int) (120 * d)));
         TextView name = new TextView(this);
@@ -395,6 +430,8 @@ public class MainActivity extends Activity {
                 Adhan.save(this, optString2);
                 Adhan.scheduleAll(this, optString2);
                 sendStatus();
+            } else if ("icon".equals(optString)) {
+                setIcon(jSONObject.optInt("p", 0));
             } else if ("status".equals(optString)) {
                 sendStatus();
             } else if ("test".equals(optString)) {
