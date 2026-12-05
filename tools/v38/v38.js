@@ -141,5 +141,19 @@ document.addEventListener('pointerdown',function(e){
   s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';
   t.appendChild(s);setTimeout(function(){s.remove();},700);
 },{passive:true});
+
+/* ٨) مؤشر التبويب: حبة تغطي الزر النشط كله وتنزلق بينه */
+if(typeof moveInd==='function'){
+  moveInd=function(){
+    if(!TAB_IND)return;
+    var act=TABS_EL.querySelector('.tab[aria-selected="true"]');if(!act){TAB_IND.style.opacity='0';return;}
+    var wr=TABS_EL.querySelector('.wrap').getBoundingClientRect(),bnav=window.innerWidth<=760;
+    TABS_EL.classList.toggle('bnav',bnav);
+    var r=act.getBoundingClientRect(),x=r.left-wr.left,y=r.top-wr.top;
+    TAB_IND.style.width=r.width+'px';TAB_IND.style.height=r.height+'px';
+    TAB_IND.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';TAB_IND.style.opacity='';
+  };
+  setTimeout(moveInd,60);
+}
 })();
 /*V38-END*/
