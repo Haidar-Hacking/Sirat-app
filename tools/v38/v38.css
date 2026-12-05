@@ -320,3 +320,14 @@ html.v38[data-theme="dark"] .tab[aria-selected="true"]{color:#fff!important}
 /* زر الرجوع في رأس الصفحات */
 html.v38 .vbar{position:sticky;top:0;z-index:4;padding:8px 0;margin:-8px 0 0;background:linear-gradient(var(--bg) 70%,transparent)}
 html.v38 .vbar .icon[data-gotab],html.v38 .vbar .icon[data-libback]{background:var(--surface)!important;color:var(--x-ink)!important}
+
+/* قوائم مقسّمة قابلة للطي */
+html.v38 details.vgrp{padding:0!important;overflow:hidden}
+html.v38 details.vgrp>summary{list-style:none;cursor:pointer;margin:0!important;padding:16px!important;display:flex;align-items:center;gap:8px}
+html.v38 details.vgrp>summary::-webkit-details-marker{display:none}
+html.v38 details.vgrp>summary span{flex:1}
+html.v38 details.vgrp>summary small{font-size:12.5px;font-weight:700;color:var(--muted);background:var(--surface-2);border-radius:999px;padding:2px 10px}
+html.v38 details.vgrp>summary.sec::after{content:""!important;display:block!important;position:static!important;flex:none!important;width:9px!important;height:9px!important;min-width:0!important;background:none!important;border:solid var(--muted)!important;border-width:0 2px 2px 0!important;transform:rotate(45deg);transition:transform .25s;margin:0 4px 4px!important;opacity:1!important}
+html.v38 details.vgrp[open]>summary.sec::after{transform:rotate(-135deg);margin-top:6px!important}
+html.v38 details.vgrp>.librows{padding:0 16px 16px}
+.libcount{margin:2px 4px;color:var(--muted);font-size:13px;font-weight:700}

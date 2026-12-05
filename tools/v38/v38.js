@@ -155,5 +155,32 @@ if(typeof moveInd==='function'){
   };
   setTimeout(moveInd,60);
 }
+
+/* ٩) كل أدعية وزيارات مفاتيح الجنان والباقيات الصالحات: قسم جديد وقوائم مقسّمة */
+(function(){
+  if(!LIB_CATS.some(function(c){return c[0]==='baqiyat';})){
+    var k=-1;LIB_CATS.forEach(function(c,i){if(c[0]==='amaal')k=i;});
+    LIB_CATS.splice(k>=0?k+1:LIB_CATS.length,0,['baqiyat','الباقيات الصالحات']);
+  }
+  LIB_CN.baqiyat='الباقيات الصالحات';
+  if(typeof LIB_IC==='object')LIB_IC.baqiyat='<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>';
+  var _vList=libListHTML;
+  libListHTML=function(cat){
+    if(cat!=='ziyarat'&&cat!=='baqiyat')return _vList(cat);
+    var items=libFind(function(x){return x.c===cat;}),groups=[],by={};
+    items.forEach(function(x){var g=x.grp||(cat==='ziyarat'?'الزيارات المختارة':'');if(!by[g]){by[g]=[];groups.push(g);}by[g].push(x);});
+    if(!items.length)return '<section class="card"><p class="hint">لا يوجد محتوى هنا.</p></section>';
+    var o='<p class="libcount">'+ar(items.length)+(cat==='ziyarat'?' زيارة وعملاً':' دعاءً وعملاً')+'</p>';
+    groups.forEach(function(g,i){
+      o+='<details class="card vgrp"'+(i===0?' open':'')+'><summary class="sec vgs"><span>'+esc(g||LIB_CN[cat])+'</span><small>'+ar(by[g].length)+'</small></summary><div class="librows">'+by[g].map(function(x){return libRow(x,'');}).join('')+'</div></details>';
+    });
+    return o;
+  };
+  var _vAll=libListHTML;
+  libListHTML=function(cat){
+    var h=_vAll(cat);
+    return h;
+  };
+})();
 })();
 /*V38-END*/
