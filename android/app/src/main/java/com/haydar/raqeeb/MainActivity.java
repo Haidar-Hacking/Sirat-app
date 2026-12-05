@@ -91,7 +91,7 @@ public class MainActivity extends Activity {
         s.setBackground(g);
         s.setClickable(true);
         ImageView logo = new ImageView(this);
-        logo.setImageResource(R.mipmap.ic_launcher);
+        logo.setImageResource(R.drawable.splash_logo);
         logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
         s.addView(logo, new LinearLayout.LayoutParams((int) (120 * d), (int) (120 * d)));
         TextView name = new TextView(this);
