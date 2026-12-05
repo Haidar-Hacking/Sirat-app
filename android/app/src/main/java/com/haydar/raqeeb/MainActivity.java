@@ -29,6 +29,12 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.LinearLayout;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.view.Gravity;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.window.OnBackInvokedCallback;
 import com.haydar.sirat.R;
 import java.io.ByteArrayInputStream;
@@ -62,6 +68,66 @@ public class MainActivity extends Activity {
     private boolean clearHist = false;
     private boolean connected = false;
     private final Handler ui = new Handler(Looper.getMainLooper());
+    private FrameLayout frame;
+    private View splash;
+    private boolean splashGone = false;
+
+    /* شاشة البداية: الشعار واسم التطبيق إلى أن تجهز الصفحة */
+    private void hideSplashLater() {
+        this.ui.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                MainActivity.this.hideSplash(0);
+            }
+        }, 7000);
+    }
+
+    private View buildSplash() {
+        float d = getResources().getDisplayMetrics().density;
+        LinearLayout s = new LinearLayout(this);
+        s.setOrientation(LinearLayout.VERTICAL);
+        s.setGravity(Gravity.CENTER);
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xFF1E4F80, 0xFF173F68, 0xFF0E2742});
+        s.setBackground(g);
+        s.setClickable(true);
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.mipmap.ic_launcher);
+        logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        s.addView(logo, new LinearLayout.LayoutParams((int) (120 * d), (int) (120 * d)));
+        TextView name = new TextView(this);
+        name.setText("\u0635\u0631\u0627\u0637 \u0627\u0644\u0645\u0624\u0645\u0646\u064a\u0646");
+        name.setTextColor(0xFFF4E5B8);
+        name.setTextSize(28);
+        name.setTypeface(Typeface.DEFAULT_BOLD);
+        name.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+        lp.topMargin = (int) (18 * d);
+        s.addView(name, lp);
+        logo.setAlpha(0f);
+        logo.setScaleX(0.85f);
+        logo.setScaleY(0.85f);
+        logo.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(450).start();
+        name.setAlpha(0f);
+        name.animate().alpha(1f).setStartDelay(150).setDuration(450).start();
+        return s;
+    }
+
+    private void hideSplash(long delay) {
+        if (this.splashGone || this.splash == null) return;
+        this.splashGone = true;
+        final View s = this.splash;
+        this.ui.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                s.animate().alpha(0f).setDuration(280).withEndAction(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (MainActivity.this.frame != null) MainActivity.this.frame.removeView(s);
+                    }
+                }).start();
+            }
+        }, delay);
+    }
 
     @Override
     protected void onCreate(Bundle bundle) {
@@ -127,11 +193,13 @@ public class MainActivity extends Activity {
             @Override
             public void onPageCommitVisible(WebView webView, String str) {
                 MainActivity.this.connect(str);
+                MainActivity.this.hideSplash(350);
             }
 
             @Override
             public void onPageFinished(WebView webView, String str) {
                 MainActivity.this.connect(str);
+                MainActivity.this.hideSplash(350);
                 if (MainActivity.APP_HOST.equals(Uri.parse(str).getHost()) && MainActivity.this.clearHist) {
                     MainActivity.this.clearHist = false;
                     webView.clearHistory();
@@ -165,7 +233,14 @@ public class MainActivity extends Activity {
                 callback.invoke(str, false, false);
             }
         });
-        setContentView(this.root);
+        this.frame = new FrameLayout(this);
+        this.frame.addView(this.root, new FrameLayout.LayoutParams(-1, -1));
+        if (bundle == null) {
+            this.splash = buildSplash();
+            this.frame.addView(this.splash, new FrameLayout.LayoutParams(-1, -1));
+            this.hideSplashLater();
+        }
+        setContentView(this.frame);
         setupBars();
         if (bundle != null) {
             this.web.restoreState(bundle);

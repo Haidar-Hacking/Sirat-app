@@ -127,3 +127,7 @@ html.v38 .tool .ttx span{color:var(--muted)!important}
 @media (prefers-reduced-motion:reduce){.v-hero,.v-q{animation:none}}
 
 html.v38 .alltitle{display:none!important}
+/* شاشة البداية بنفس شكل شاشة التطبيق الأصلية: خلفية كاملة والشعار بالوسط */
+html.v38 .splash{background:linear-gradient(180deg,#1E4F80,#173F68 55%,#0E2742)!important;opacity:1}
+html.v38 .splash.out{opacity:0!important}
+html.v38 .splogo{width:120px!important;height:120px!important;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))}
