@@ -121,5 +121,25 @@ render=function(){
     else if(state.tab==='settings'){var s=view.querySelector('select[data-city]');if(s){var c=s.closest('section');if(c)c.remove();}}
   }catch(e){}
 };
+
+/* ٧) الأزرار: أيقونة لكل زر مهم + موجة لمس على كل الأزرار */
+var V_ICSEL='[data-libshare],[data-libauto],[data-qback],[data-qbon],[data-qbgeo],[data-tmgeo],[data-tsr],[data-tsxadd],[data-qpage],[data-qnav],[data-khs],[data-hdclose],.tsdel,[data-qa="bm"],[data-qbmx],[data-gotab="mus"],[data-kho]';
+function vBtns(root){
+  (root||document).querySelectorAll('.qb').forEach(function(b){
+    if(b.classList.contains('vi'))return;
+    if(b.matches(V_ICSEL)&&!b.querySelector('svg'))b.classList.add('vi');
+  });
+}
+new MutationObserver(function(){vBtns(view);}).observe(view,{childList:true,subtree:true});
+vBtns(document);
+document.addEventListener('pointerdown',function(e){
+  if(RM||!e.target.closest)return;
+  if(e.target.closest('.htile,.qb,.chk,.tab,.segb,.mb,.occ-i,.qs,.icon,.hn-go,.updgo,.day,.khr,.pal,.qcont,.qlisten'))return;
+  var t=e.target.closest('.v-q,.v-key,.v-cont,.libchip,.librow,.tool,.vt-city,.vt-all,.gdb,.gdtry,.gdchip,.tsbtn,.nu-lo,.hlib,.v-hd,.v-occ');if(!t)return;
+  var r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*1.25,s=document.createElement('span');
+  t.classList.add('ripc');s.className='rip';
+  s.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';
+  t.appendChild(s);setTimeout(function(){s.remove();},700);
+},{passive:true});
 })();
 /*V38-END*/

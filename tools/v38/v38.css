@@ -212,3 +212,87 @@ html.v38 .splogo{width:120px!important;height:120px!important;filter:drop-shadow
 .v-top,.v-quick,.v-sec,.v-cont,.v-occ,.v-hd{animation:vUp .45s cubic-bezier(.2,.8,.2,1) both}
 .v-quick{animation:none}.v-sec{animation-delay:.08s}.v-occ{animation-delay:.12s}.v-hd{animation-delay:.16s}
 @media (prefers-reduced-motion:reduce){.v-top,.v-sec,.v-cont,.v-occ,.v-hd{animation:none}.vt-bar i{transition:none}}
+
+/* ===== الأزرار: نظام موحّد ===== */
+html.v38 button{-webkit-tap-highlight-color:transparent}
+html.v38 button:focus-visible,html.v38 [role="button"]:focus-visible{outline:3px solid color-mix(in srgb,var(--gold) 80%,transparent)!important;outline-offset:2px!important}
+html.v38 .qb{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-height:46px!important;padding:0 18px!important;font-size:15px!important;font-weight:700!important;letter-spacing:0;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--x-tint) 70%,#fff),var(--x-tint))!important;color:var(--x-ink)!important;border:1px solid color-mix(in srgb,var(--x-pri) 14%,transparent)!important;border-radius:14px!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 2px 6px -3px color-mix(in srgb,var(--x-pri) 40%,transparent)!important;transition:transform .14s cubic-bezier(.3,1.4,.5,1),box-shadow .2s,filter .2s,background .2s!important;cursor:pointer}
+html.v38[data-theme="dark"] .qb{background:var(--x-tint)!important;box-shadow:none!important;border-color:rgba(255,255,255,.08)!important}
+@media (prefers-color-scheme:dark){html.v38:not([data-theme="light"]) .qb{background:var(--x-tint)!important;box-shadow:none!important;border-color:rgba(255,255,255,.08)!important}}
+html.v38 .qb:hover{filter:brightness(1.03)}
+html.v38 .qb:active{transform:scale(.96)!important;box-shadow:none!important}
+html.v38 .qb:disabled,html.v38 .qb[disabled]{opacity:.42!important;transform:none!important;cursor:default;filter:grayscale(.4)}
+html.v38 .qb::before{content:none}
+/* الأزرار الأساسية (ممتلئة) */
+html.v38 [data-qpage].qb,html.v38 [data-qbon].qb,html.v38 [data-tsxadd].qb,html.v38 .v-np.qb,html.v38 .qlisten,html.v38 .gdtry{
+  background:linear-gradient(160deg,color-mix(in srgb,var(--emerald) 85%,#fff),var(--emerald) 55%,color-mix(in srgb,var(--emerald) 80%,#000))!important;color:var(--on-emerald)!important;border:0!important;
+  box-shadow:0 8px 18px -10px var(--emerald),0 1px 0 rgba(255,255,255,.25) inset!important}
+html.v38 .qlisten{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;border-radius:16px!important;font-weight:700;font-size:15.5px;transition:transform .14s cubic-bezier(.3,1.4,.5,1)}
+html.v38 .qlisten:active{transform:scale(.97)}
+/* زر الحذف */
+html.v38 .tsdel.qb{background:color-mix(in srgb,#C0392B 10%,var(--surface))!important;color:#B03A2E!important;border-color:color-mix(in srgb,#C0392B 25%,transparent)!important}
+/* أيقونات داخل الأزرار */
+html.v38 .qb.vi::before{content:""!important;display:inline-block;width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+html.v38 .qb[data-libshare]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5' r='3'/%3E%3Ccircle cx='6' cy='12' r='3'/%3E%3Ccircle cx='18' cy='19' r='3'/%3E%3Cpath d='M8.6 13.5l6.8 4M15.4 6.5l-6.8 4'/%3E%3C/svg%3E")}
+html.v38 .qb[data-libauto]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 6l5 5 5-5M7 13l5 5 5-5'/%3E%3C/svg%3E")}
+html.v38 .qb[data-qback]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11'/%3E%3Ccircle cx='4.5' cy='6' r='1'/%3E%3Ccircle cx='4.5' cy='12' r='1'/%3E%3Ccircle cx='4.5' cy='18' r='1'/%3E%3C/svg%3E")}
+html.v38 .qb[data-qbon]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M15.5 8.5l-2 5-5 2 2-5z'/%3E%3C/svg%3E")}
+html.v38 .qb[data-qbgeo]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z'/%3E%3Ccircle cx='12' cy='10' r='2.3'/%3E%3C/svg%3E")}
+html.v38 .qb[data-tmgeo]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z'/%3E%3Ccircle cx='12' cy='10' r='2.3'/%3E%3C/svg%3E")}
+html.v38 .qb[data-tsr]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7'/%3E%3Cpath d='M3 4v5h5'/%3E%3C/svg%3E")}
+html.v38 .qb[data-tsxadd]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E")}
+html.v38 .qb[data-qpage]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6 6 6'/%3E%3C/svg%3E")}
+html.v38 .qb[data-qnav="1"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6 6 6'/%3E%3C/svg%3E")}
+html.v38 .qb[data-qnav="-1"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E")}
+html.v38 .qb[data-khs="1"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6 6 6'/%3E%3C/svg%3E")}
+html.v38 .qb[data-khs="-1"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E")}
+html.v38 .qb[data-hdclose]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")}
+html.v38 .qb.tsdel{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3'/%3E%3C/svg%3E")}
+html.v38 .qb[data-qa="bm"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E")}
+html.v38 .qb[data-qbmx]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")}
+html.v38 .qb[data-gotab="mus"].qb{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E")}
+html.v38 .qb[data-kho]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 6l-6 6 6 6'/%3E%3C/svg%3E")}
+
+/* شريط أدوات القراءة: مجموعة واحدة */
+html.v38 .libctl{display:flex!important;gap:4px!important;padding:5px!important;margin:2px auto 4px;width:max-content;max-width:100%;flex-wrap:wrap;justify-content:center;background:var(--surface)!important;border:1px solid var(--line);border-radius:18px;box-shadow:var(--x-shadow)}
+html.v38 .libctl .qb{min-height:42px!important;min-width:46px!important;padding:0 12px!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:13px!important;color:var(--fg)!important;font-size:14.5px!important}
+html.v38 .libctl .qb:hover{background:var(--surface-2)!important}
+html.v38 .libctl .qb.on,html.v38 #libauto.on{background:var(--emerald)!important;color:var(--on-emerald)!important}
+html.v38 .libctl [data-libfs]{font-size:17px!important;min-width:44px!important}
+/* أزرار الأيقونات (رجوع، مفضلة…) */
+html.v38 .icon{width:44px;height:44px;min-width:44px;display:inline-grid!important;place-items:center;border-radius:14px!important;transition:transform .14s cubic-bezier(.3,1.4,.5,1),background .2s!important}
+html.v38 .icon:active{transform:scale(.9)}
+html.v38 .libstar.on{color:var(--gold)!important;border-color:color-mix(in srgb,var(--gold) 50%,transparent)!important;background:color-mix(in srgb,var(--gold) 12%,var(--surface))!important}
+/* الرقائق والمقاطع */
+html.v38 .libchip,html.v38 .segb,html.v38 .mb,html.v38 .gdchip{transition:transform .14s cubic-bezier(.3,1.4,.5,1),background .25s,color .25s,border-color .25s!important}
+html.v38 .libchip:active,html.v38 .segb:active,html.v38 .mb:active,html.v38 .gdchip:active{transform:scale(.94)}
+html.v38 .libchip[aria-pressed="true"]{box-shadow:0 6px 14px -8px var(--emerald)!important}
+/* الصفوف والبطاقات القابلة للضغط */
+html.v38 .tool,html.v38 .librow,html.v38 .v-key,html.v38 .v-cont,html.v38 .qs,html.v38 .hlib{transition:transform .14s cubic-bezier(.3,1.4,.5,1),background .2s!important}
+html.v38 .tool:active,html.v38 .librow:active,html.v38 .v-key:active,html.v38 .v-cont:active,html.v38 .qs:active{transform:scale(.985)}
+html.v38 .tool .tchev,html.v38 .v-kch{transition:transform .2s}
+html.v38 .tool:hover .tchev,html.v38 .v-key:hover .v-kch,html.v38 .v-cont:hover .v-kch{transform:translateX(-3px)}
+/* اختصارات الرئيسية */
+html.v38 .v-q{transition:transform .16s cubic-bezier(.3,1.4,.5,1),box-shadow .2s,border-color .2s!important}
+html.v38 .v-q:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--x-pri) 25%,var(--line))}
+html.v38 .v-q:active{transform:scale(.93)}
+html.v38 .v-q .htic{transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .2s}
+html.v38 .v-q:active .htic{transform:scale(1.12) rotate(-6deg)}
+/* الشريط السفلي */
+html.v38 .tab .tbi{transition:background .3s,padding .3s cubic-bezier(.3,1.4,.5,1),transform .2s}
+html.v38 .tab:active .tbi{transform:scale(.88)}
+html.v38 .tab[aria-selected="true"] .tbi{animation:vTab .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes vTab{0%{transform:scale(.8)}100%{transform:none}}
+/* أزرار بطاقة اليوم */
+.vt-city,.vt-all,.vt-p{transition:transform .14s cubic-bezier(.3,1.4,.5,1),background .2s}
+.vt-city:active,.vt-all:active{transform:scale(.94)}
+/* أزرار الدليل */
+html.v38 .gdb{min-height:48px;border-radius:16px!important;font-weight:700;transition:transform .14s cubic-bezier(.3,1.4,.5,1)!important}
+html.v38 .gdb:active{transform:scale(.95)}
+html.v38 .gdb:not(.gdb2){box-shadow:0 8px 18px -10px var(--emerald)}
+/* موجة اللمس */
+html.v38 .rip{opacity:.14!important}
+@media (prefers-reduced-motion:reduce){html.v38 .qb,html.v38 .icon,html.v38 .v-q,html.v38 .libchip{transition:none!important}}
+html.v38 .qbtns .qb{padding:0 10px!important;font-size:14px!important;white-space:nowrap}
