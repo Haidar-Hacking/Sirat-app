@@ -85,8 +85,8 @@ public class MainActivity extends Activity {
     }
 
     private static final int[] PAL_IDS = {0, 1, 3, 4, 6};
-    private static final int[] PAL_TOP = {0xFF21598F,0xFF3761D2,0xFF8840C8,0xFF2DA2F8,0xFFCF9800};
-    private static final int[] PAL_BOT = {0xFF0D2A48,0xFF13234E,0xFF32174A,0xFF063D65,0xFF4C3800};
+    private static final int[] PAL_TOP = {0xFF21598F,0xFF3761D2,0xFF8840C8,0xFF2DA2F8,0xFF148D71};
+    private static final int[] PAL_BOT = {0xFF0D2A48,0xFF13234E,0xFF32174A,0xFF063D65,0xFF083329};
 
     private int palPos() {
         int p = this.prefs != null ? this.prefs.getInt("pal", 0) : 0;
