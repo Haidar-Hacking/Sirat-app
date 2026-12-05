@@ -89,30 +89,7 @@ public class MainActivity extends Activity {
     private static final int[] PAL_BOT = {0xFF0D2A48,0xFF13234E,0xFF32174A,0xFF063D65,0xFF083329};
 
     private int palPos() {
-        int p = this.prefs != null ? this.prefs.getInt("pal", 0) : 0;
-        for (int i = 0; i < PAL_IDS.length; i++) if (PAL_IDS[i] == p) return i;
         return 0;
-    }
-
-    /* لون أيقونة التطبيق يتبع لون التطبيق المختار */
-    private void setIcon(int p) {
-        boolean ok = false;
-        for (int k : PAL_IDS) if (k == p) ok = true;
-        if (!ok) p = 0;
-        this.prefs.edit().putInt("pal", p).apply();
-        PackageManager pm = getPackageManager();
-        for (int k : PAL_IDS) {
-            ComponentName cn = new ComponentName(getPackageName(), "com.haydar.raqeeb.Icon" + k);
-            int cur = pm.getComponentEnabledSetting(cn);
-            boolean on = cur == PackageManager.COMPONENT_ENABLED_STATE_ENABLED || (cur == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && k == 0);
-            boolean want = k == p;
-            if (on != want) {
-                try {
-                    pm.setComponentEnabledSetting(cn, want ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED : PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
-                } catch (Exception e) {
-                }
-            }
-        }
     }
 
     private View buildSplash() {
@@ -434,8 +411,6 @@ public class MainActivity extends Activity {
                 Adhan.save(this, optString2);
                 Adhan.scheduleAll(this, optString2);
                 sendStatus();
-            } else if ("icon".equals(optString)) {
-                setIcon(jSONObject.optInt("p", 0));
             } else if ("status".equals(optString)) {
                 sendStatus();
             } else if ("test".equals(optString)) {

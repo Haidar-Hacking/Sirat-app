@@ -23,67 +23,11 @@
             android:launchMode="singleTask"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
         </activity>
-        <activity-alias
-            android:name="com.haydar.raqeeb.Icon0"
-            android:targetActivity="com.haydar.raqeeb.MainActivity"
-            android:enabled="true"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_p0"
-            android:roundIcon="@mipmap/ic_launcher_p0">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name="com.haydar.raqeeb.Icon1"
-            android:targetActivity="com.haydar.raqeeb.MainActivity"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_p1"
-            android:roundIcon="@mipmap/ic_launcher_p1">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name="com.haydar.raqeeb.Icon3"
-            android:targetActivity="com.haydar.raqeeb.MainActivity"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_p3"
-            android:roundIcon="@mipmap/ic_launcher_p3">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name="com.haydar.raqeeb.Icon4"
-            android:targetActivity="com.haydar.raqeeb.MainActivity"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_p4"
-            android:roundIcon="@mipmap/ic_launcher_p4">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
-            </intent-filter>
-        </activity-alias>
-        <activity-alias
-            android:name="com.haydar.raqeeb.Icon6"
-            android:targetActivity="com.haydar.raqeeb.MainActivity"
-            android:enabled="false"
-            android:exported="true"
-            android:icon="@mipmap/ic_launcher_p6"
-            android:roundIcon="@mipmap/ic_launcher_p6">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
-            </intent-filter>
-        </activity-alias>
 
         <receiver android:name="com.haydar.raqeeb.AlarmReceiver" android:exported="false"/>
         <receiver android:name="com.haydar.raqeeb.BootReceiver" android:exported="true">

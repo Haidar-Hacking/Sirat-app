@@ -351,16 +351,3 @@ html .brand,html .splash b,html .gdname,html .nu-t{font-family:'Reem Kufi','Noto
 #vfa .qb{width:100%;justify-content:center}
 #vfa .vfa-x{background:transparent!important;color:inherit!important;box-shadow:none!important;border:1px solid rgba(127,127,127,.35)!important}
 html.v38 svg.rqlogo{cursor:pointer;-webkit-tap-highlight-color:transparent}
-
-/* اختيار أيقونة التطبيق */
-.vicn-p,.vicn-n{margin:4px 2px 12px;font-size:13.5px;opacity:.8;line-height:1.7}
-.vicn-n{margin:12px 2px 0;font-size:12px;opacity:.65}
-.vicn-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.vicn-b{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:6px 0;border-radius:16px;cursor:pointer;color:inherit;font:inherit}
-.vicn-i{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.18);outline:3px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .2s}
-.vicn-i{overflow:hidden}.vicn-i img{width:100%;height:100%;display:block}
-.vicn-b small{font-size:11.5px;font-weight:600}
-.vicn-b.on .vicn-i{outline-color:var(--x-pri,#173F68);transform:scale(1.04)}
-.vicn-b.on small{color:var(--x-pri,#173F68)}
-.setlook .vicn{margin-top:18px;padding-top:16px;border-top:1px solid rgba(127,127,127,.18)}
-.vicn-t{font-weight:700;font-size:15.5px;margin:0 2px 2px}
