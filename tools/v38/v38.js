@@ -118,7 +118,8 @@ render=function(){
     if(state.tab==='home')vHome();
     else if(state.tab==='cal')vCal();
     else if(state.tab==='dua')vDua();
-    else if(state.tab==='settings'){var s=view.querySelector('select[data-city]');if(s){var c=s.closest('section');if(c)c.remove();}}
+    else if(state.tab==='settings'){var s=view.querySelector('select[data-city]');if(s){var c=s.closest('section');if(c)c.remove();}
+      if(typeof SIRAT_FA!=='undefined'&&!SIRAT_FA){var lg=view.querySelector('.nu-lg');if(lg){var cs=lg.closest('section');if(cs)cs.remove();}}}
   }catch(e){}
 };
 
