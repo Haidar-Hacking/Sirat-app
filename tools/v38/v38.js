@@ -253,14 +253,14 @@ function vIconSrc(c){return 'data:image/svg+xml,'+encodeURIComponent(V_ICSVG.rep
 function vIconCard(){
   if(!(window.RaqeebNative&&RaqeebNative.send))return;
   var look=view.querySelector('.setlook');if(!look||view.querySelector('.vicn'))return;
-  var cur=vIconCur(),h='<h2 class="sec"><svg class="star" aria-hidden="true"><use href="#star"></use></svg><span>أيقونة التطبيق</span></h2>'
-    +'<p class="vicn-p">اختر لون أيقونة التطبيق على شاشة الهاتف، بشكل منفصل عن ألوان التطبيق.</p><div class="vicn-row" role="radiogroup">';
+  var cur=vIconCur(),h='<div class="vicn-t">أيقونة التطبيق</div>'
+    +'<p class="vicn-p">اختر شكل أيقونة التطبيق على شاشة الهاتف.</p><div class="vicn-row" role="radiogroup">';
   V_ICN.forEach(function(x){var c=V_ICC[x[0]];
     h+='<button type="button" class="vicn-b'+(x[0]===cur?' on':'')+'" data-vicn="'+x[0]+'" role="radio" aria-checked="'+(x[0]===cur)+'" aria-label="أيقونة '+x[1]+'">'
       +'<span class="vicn-i"><img alt="" src="'+vIconSrc(c)+'"></span>'+'<small>'+x[1]+'</small></button>';});
   h+='</div><p class="vicn-n">قد تختفي الأيقونة من الشاشة الرئيسية في بعض الهواتف بعد التغيير؛ أعد سحبها من قائمة التطبيقات.</p>';
-  var sec=document.createElement('section');sec.className='card vicn';sec.innerHTML=h;
-  look.parentNode.insertBefore(sec,look.nextSibling);
+  var sec=document.createElement('div');sec.className='vicn';sec.innerHTML=h;
+  look.appendChild(sec);
   sec.addEventListener('click',function(e){var b=e.target.closest('[data-vicn]');if(!b)return;
     var p=+b.getAttribute('data-vicn');try{localStorage.setItem('sirat:icon',String(p));}catch(_){}
     try{RaqeebNative.send({c:'icon',p:p});}catch(_){}

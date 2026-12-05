@@ -362,3 +362,5 @@ html.v38 svg.rqlogo{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .vicn-b small{font-size:11.5px;font-weight:600}
 .vicn-b.on .vicn-i{outline-color:var(--x-pri,#173F68);transform:scale(1.04)}
 .vicn-b.on small{color:var(--x-pri,#173F68)}
+.setlook .vicn{margin-top:18px;padding-top:16px;border-top:1px solid rgba(127,127,127,.18)}
+.vicn-t{font-weight:700;font-size:15.5px;margin:0 2px 2px}
