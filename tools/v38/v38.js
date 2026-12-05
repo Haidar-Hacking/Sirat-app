@@ -184,21 +184,6 @@ if(typeof moveInd==='function'){
   };
 })();
 
-/* ١٠) لون خلفية الشعار يتبع لون التطبيق، وأيقونة التطبيق في أندرويد تتغير معه */
-var V_LG={"0": {"t": "#21598F", "b": "#0D2A48", "m1": "#F6DE97", "m2": "#C79A3B", "m3": "#EFE5CC"}, "1": {"t": "#3761D2", "b": "#13234E", "m1": "#F6DE97", "m2": "#C79A3B", "m3": "#EFE5CC"}, "3": {"t": "#8840C8", "b": "#32174A", "m1": "#F6DE97", "m2": "#C79A3B", "m3": "#EFE5CC"}, "4": {"t": "#2DA2F8", "b": "#063D65", "m1": "#F6DE97", "m2": "#C79A3B", "m3": "#EFE5CC"}, "6": {"t": "#148D71", "b": "#083329", "m1": "#F6DE97", "m2": "#C79A3B", "m3": "#EFE5CC"}};
-function vLogoPal(i){
-  var c=V_LG[String(i)]||V_LG['0'],r=document.documentElement.style;
-  r.setProperty('--lgT',c.t);r.setProperty('--lgB',c.b);r.setProperty('--lgM1',c.m1);r.setProperty('--lgM2',c.m2);r.setProperty('--lgM3',c.m3);
-}
-if(typeof setPal==='function'){
-  var _vSetPal=setPal;
-  setPal=function(i){
-    _vSetPal(i);
-    var cur=+(document.documentElement.getAttribute('data-pal')||0);
-    vLogoPal(cur);
-  };
-  vLogoPal(+(document.documentElement.getAttribute('data-pal')||0));
-}
 })();
 
 /* ===== 11. لوحة مخفية: ١٠ ضغطات على الشعار + رمز ← إخفاء/إظهار الفارسية على هذا الجهاز ===== */

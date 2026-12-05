@@ -102,8 +102,7 @@ public class MainActivity extends Activity {
         s.setBackground(g);
         s.setClickable(true);
         ImageView logo = new ImageView(this);
-        int lid = getResources().getIdentifier("splash_logo_p" + PAL_IDS[pi], "drawable", getPackageName());
-        logo.setImageResource(lid != 0 ? lid : R.drawable.splash_logo);
+        logo.setImageResource(R.drawable.splash_logo);
         logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
         s.addView(logo, new LinearLayout.LayoutParams((int) (120 * d), (int) (120 * d)));
         TextView name = new TextView(this);
