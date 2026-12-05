@@ -135,3 +135,14 @@ html.v38 .splogo{width:120px!important;height:120px!important;filter:drop-shadow
 .nu-star.nu-logo,.nu-sw .nu-star.nu-logo{animation:vLogo 1.8s ease-in-out infinite!important;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35))!important;border-radius:24%}
 @keyframes vLogo{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.nu-star.nu-logo{animation:none!important}}
+/* دليل الاستخدام */
+.gdprog{height:4px;margin:0 16px 6px;border-radius:4px;background:color-mix(in srgb,var(--fg) 10%,transparent);overflow:hidden}
+.gdprog i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--gold),color-mix(in srgb,var(--gold) 60%,#fff));transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.gdpick{margin:14px 0 8px;font-size:14px;font-weight:700;opacity:.85}
+.gdchips{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px!important}
+.gdchip{font:inherit;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);background:color-mix(in srgb,var(--gold) 12%,transparent);color:inherit;cursor:pointer;transition:transform .15s,background .15s}
+.gdchip:active{transform:scale(.95)}
+.gdtry{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:14px 0 6px;font:inherit;font-weight:700;font-size:15px;border:0;border-radius:14px;background:var(--emerald);color:var(--on-emerald);cursor:pointer;box-shadow:0 8px 20px -12px var(--emerald)}
+.gdtry::after{content:"‹";font-size:20px;line-height:1}
+.gdtry:active{transform:scale(.98)}
+.gdbot{gap:8px!important}.gdbot .gdb{flex:none}.gddots{flex:1 1 auto;min-width:0;flex-wrap:wrap;justify-content:center;gap:4px!important}.gddot{width:6px!important;height:6px!important;min-width:0!important;min-height:0!important;padding:0!important;transition:width .3s}.gddot[aria-current="step"]{width:16px!important}
