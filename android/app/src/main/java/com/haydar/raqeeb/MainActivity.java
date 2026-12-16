@@ -292,6 +292,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        Adhan.rescheduleSaved(this);
         sendStatus();
         StoreUpdate.check(this);
     }
@@ -392,6 +393,7 @@ public class MainActivity extends Activity {
                 jSONObject.put("t", "status");
                 jSONObject.put("n", notificationsOn());
                 jSONObject.put("e", exactOn());
+                jSONObject.put("b", batteryOk());
                 jSONObject.put("c", getSharedPreferences("adhan", 0).getInt("n", 0));
                 send(jSONObject);
             } catch (Exception e) {
@@ -416,6 +418,10 @@ public class MainActivity extends Activity {
                 Adhan.show(this, "حان الآن وقت الصلاة", "تجربة صوت الأذان في صراط المؤمنين", 9999);
             } else if ("settings".equals(optString)) {
                 openNotificationSettings();
+            } else if ("exact".equals(optString)) {
+                openExactSettings();
+            } else if ("battery".equals(optString)) {
+                openBatterySettings();
             } else if ("dl".equals(optString)) {
                 final String url = jSONObject.optString("u");
                 if (url.startsWith("https://") && OfflineAudio.isAudioHost(Uri.parse(url).getHost())) {
@@ -485,6 +491,42 @@ public class MainActivity extends Activity {
             return ((NotificationManager) getSystemService("notification")).areNotificationsEnabled();
         }
         return true;
+    }
+
+    private boolean batteryOk() {
+        if (Build.VERSION.SDK_INT >= 23) {
+            try {
+                return ((android.os.PowerManager) getSystemService("power")).isIgnoringBatteryOptimizations(getPackageName());
+            } catch (Exception e) {
+                return true;
+            }
+        }
+        return true;
+    }
+
+    private void openExactSettings() {
+        try {
+            if (Build.VERSION.SDK_INT >= 31) {
+                Intent intent = new Intent("android.settings.REQUEST_SCHEDULE_EXACT_ALARM");
+                intent.setData(Uri.parse("package:" + getPackageName()));
+                startActivity(intent);
+            }
+        } catch (Exception e) {
+            openNotificationSettings();
+        }
+    }
+
+    private void openBatterySettings() {
+        try {
+            startActivity(new Intent("android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS"));
+        } catch (Exception e) {
+            try {
+                Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
+                intent.setData(Uri.parse("package:" + getPackageName()));
+                startActivity(intent);
+            } catch (Exception e2) {
+            }
+        }
     }
 
     private boolean exactOn() {
